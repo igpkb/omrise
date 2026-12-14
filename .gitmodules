@@ -1,0 +1,15 @@
+[submodule "sites/ii"]
+	path = sites/ii
+	url = https://github.com/igpkb/omrise-ii.git
+[submodule "sites/rur"]
+	path = sites/rur
+	url = https://github.com/igpkb/omrise-rur.git
+[submodule "sites/ist"]
+	path = sites/ist
+	url = https://github.com/igpkb/omrise-ist.git
+[submodule "sites/ispica"]
+	path = sites/ispica
+	url = https://github.com/igpkb/omrise-ispica.git
+[submodule "sites/sim"]
+	path = sites/sim
+	url = https://github.com/igpkb/omrise-sim.git

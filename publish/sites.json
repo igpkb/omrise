@@ -1,0 +1,17 @@
+{
+  "publishRoot": "C:\\Users\\pbh420\\Downloads\\Cowork\\Cowork-websites\\.publish",
+  "bookBuildScript": "C:\\Users\\pbh420\\Downloads\\Cowork- Discipline Article\\static_site\\books\\build_book_sites.py",
+  "bookWebsitesRoot": "C:\\Users\\pbh420\\Downloads\\Cowork\\book-to-website\\websites",
+  "sites": [
+    { "name": "ii",     "enabled": true,  "mode": "book",  "domain": "ii.omrise.net",     "repo": "igpkb/omrise-ii",     "folder": "C:\\Users\\pbh420\\Downloads\\Cowork\\book-to-website\\websites\\understanding-integrative-intelligence" },
+    { "name": "rur",    "enabled": true,  "mode": "book",  "domain": "rur.omrise.net",    "repo": "igpkb/omrise-rur",    "folder": "C:\\Users\\pbh420\\Downloads\\Cowork\\book-to-website\\websites\\rethinking-university" },
+    { "name": "ist",    "enabled": true,  "mode": "book",  "domain": "ist.omrise.net",    "repo": "igpkb/omrise-ist",    "folder": "C:\\Users\\pbh420\\Downloads\\Cowork\\book-to-website\\websites\\integrating-simplification" },
+    { "name": "ispica", "enabled": true,  "mode": "plain", "domain": "ispica.omrise.net", "repo": "igpkb/omrise-ispica", "folder": "C:\\Users\\pbh420\\Downloads\\Cowork\\Cowork-Spica\\spica" },
+    { "name": "sim",    "enabled": true,  "mode": "plain", "domain": "sim.omrise.net",    "repo": "igpkb/omrise-sim",    "folder": "C:\\Users\\pbh420\\Downloads\\Cowork\\bluehost_sim_upload" },
+    { "name": "bae",    "enabled": false, "mode": "plain", "domain": "bae.omrise.net",    "repo": "igpkb/omrise-bae",    "folder": "C:\\Users\\pbh420\\Downloads\\Cowork\\Cowork - BZ IZA\\bae", "note": "on hold: 1.1 GB, over the GitHub Pages 1 GB limit" },
+    { "name": "livingdharma",   "enabled": false, "mode": "plain", "domain": "livingdharma.omrise.net",   "repo": "igpkb/omrise-livingdharma",   "folder": "C:\\Users\\pbh420\\Downloads\\Cowork\\bluehost_static_uploads\\livingdharma", "note": "on hold: live site is a gated Data Access page that differs from this folder" },
+    { "name": "livingdharma26", "enabled": false, "mode": "plain", "domain": "livingdharma26.omrise.net", "repo": "igpkb/omrise-livingdharma26", "folder": "C:\\Users\\pbh420\\Downloads\\Surya - Hinduism-NL\\Hinduism-NL-Book\\LivingDharmaConference\\website", "note": "on hold: 1.6 GB and a 113 MB PDF, over GitHub limits" },
+    { "name": "kkshatriya", "enabled": true, "mode": "plain", "domain": "www.kkshatriya.in", "repo": "igpkb/kkshatriya", "folder": "C:\\Users\\pbh420\\Downloads\\Cowork\\Cowork-websites\\kkshatriya" },
+    { "name": "udarka",     "enabled": true, "mode": "plain", "domain": "www.udarka.eu",     "repo": "igpkb/udarka",     "folder": "C:\\Users\\pbh420\\Downloads\\Cowork\\Cowork-websites\\udarka" }
+  ]
+}
