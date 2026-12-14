@@ -86,7 +86,14 @@ function Publish-BookSite($site) {
     if ($LASTEXITCODE -ne 0) { throw "build failed: $out" }
     Write-Log "  build: $(($out | Select-Object -Last 1))"
     $built = Join-Path $tmp $site.name
+    Sync-PagesBranch $site $built
+  } finally {
+    Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
+  }
+}
 
+function Sync-PagesBranch($site, $built) {
+    $folder = $site.folder
     # gh-pages worktree outside the source folder.
     $wt = Join-Path $cfg.publishRoot $site.name
     if (-not (Test-Path (Join-Path $wt '.git'))) {
@@ -104,9 +111,13 @@ function Publish-BookSite($site) {
     Set-Content -Path (Join-Path $wt 'CNAME') -Value $site.domain -Encoding ASCII
     Set-Content -Path (Join-Path $wt '.nojekyll') -Value '' -Encoding ASCII
     Publish-Branch $wt 'gh-pages' "Publish $stamp"
-  } finally {
-    Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
-  }
+}
+
+function Publish-DistSite($site) {
+  # Source on main (private notes kept out by the folder's .gitignore); the ready-built
+  # output folder (e.g. dist) is published as-is to gh-pages. No rebuild: the owner runs the build.
+  Publish-Branch $site.folder 'main' "Source update $stamp"
+  Sync-PagesBranch $site (Join-Path $site.folder $site.distDir)
 }
 
 Write-Log "=== publish run (DryRun=$DryRun) ==="
@@ -118,6 +129,7 @@ foreach ($site in $cfg.sites) {
   try {
     if (-not (Test-Path (Join-Path $site.folder '.git'))) { throw "not a git repository" }
     if ($site.mode -eq 'book') { Publish-BookSite $site }
+    elseif ($site.mode -eq 'dist') { Publish-DistSite $site }
     else { Publish-Branch $site.folder 'main' "Monthly publish $stamp" }
   } catch {
     $failed += $site.name

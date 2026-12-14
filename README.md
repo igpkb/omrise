@@ -14,6 +14,7 @@ under `sites/`. The real working copy of each site is its **source folder** on P
 | https://ist.omrise.net | `Downloads\Cowork\book-to-website\websites\integrating-simplification` | [igpkb/omrise-ist](https://github.com/igpkb/omrise-ist) | `gh-pages` (encrypted build) | On GitHub; DNS still Bluehost |
 | https://ispica.omrise.net | `Downloads\Cowork\Cowork-Spica\spica` | [igpkb/omrise-ispica](https://github.com/igpkb/omrise-ispica) | `main` | On GitHub; DNS still Bluehost |
 | https://sim.omrise.net | `Downloads\Cowork\bluehost_sim_upload` | [igpkb/omrise-sim](https://github.com/igpkb/omrise-sim) | `main` | On GitHub; DNS still Bluehost |
+| https://bens2027.omrise.net | `Downloads\Cowork\Cowork-Nyenrode-Events\bens-symposium` (site = `dist`, built with `python build.py`) | [igpkb/omrise-bens2027](https://github.com/igpkb/omrise-bens2027) | `gh-pages` (copy of `dist`) | On GitHub; DNS still Bluehost |
 | https://bae.omrise.net | `Downloads\Cowork\Cowork - BZ IZA\bae` | igpkb/omrise-bae (not created) | | On hold: 1.1 GB, over GitHub Pages' 1 GB limit |
 | https://livingdharma.omrise.net | `Downloads\Cowork\bluehost_static_uploads\livingdharma` | igpkb/omrise-livingdharma (not created) | | On hold: live site is a gated "Data Access" page that differs from this folder |
 | https://livingdharma26.omrise.net | `Downloads\Surya - Hinduism-NL\Hinduism-NL-Book\LivingDharmaConference\website` | igpkb/omrise-livingdharma26 (not created) | | On hold: 1.6 GB and a 113 MB PDF, over GitHub limits; no DNS record yet |
@@ -29,6 +30,11 @@ public site is produced by
 `Downloads\Cowork- Discipline Article\static_site\books\build_book_sites.py` (kit files AES-encrypted,
 shared access codes, Google Form request links from `forms.json`) and pushed to the `gh-pages` branch,
 whose working tree is `Cowork-websites\.publish\<site>`.
+
+### BenS 2027 (bens2027)
+
+`main` holds the generator (build.py etc.); `editorial-hold/`, `registration/` and `.openai/` stay out of git.
+The monthly job publishes `dist` as it is; it does not run `build.py`, so rebuild after content edits.
 
 ## Monthly publish
 
@@ -64,6 +70,7 @@ account: **Domains > omrise.net > DNS**. Each subdomain currently has an **A rec
 | ist | CNAME | igpkb.github.io |
 | ispica | CNAME | igpkb.github.io |
 | sim | CNAME | igpkb.github.io |
+| bens2027 | CNAME | igpkb.github.io |
 | bae, livingdharma, livingdharma26 | CNAME | igpkb.github.io (only after their repos exist) |
 
 **Leave untouched:** the apex `omrise.net` A record, `www`, `mail` (A 162.144.16.229), `magazine`, the MX

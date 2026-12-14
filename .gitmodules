@@ -13,3 +13,6 @@
 [submodule "sites/sim"]
 	path = sites/sim
 	url = https://github.com/igpkb/omrise-sim.git
+[submodule "sites/bens2027"]
+	path = sites/bens2027
+	url = https://github.com/igpkb/omrise-bens2027.git
