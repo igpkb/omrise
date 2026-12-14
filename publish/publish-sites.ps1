@@ -124,5 +124,15 @@ foreach ($site in $cfg.sites) {
     Write-Log "  ERROR: $($_.Exception.Message)"
   }
 }
+# Move the umbrella repo's submodule pointers to the latest commits.
+if (-not $Only) {
+  try {
+    $umbrella = Split-Path -Parent $here
+    Write-Log "umbrella: $umbrella"
+    & git -C $umbrella submodule update -q --init --remote --depth 1 2>&1 | Out-Null
+    Publish-Branch $umbrella 'main' "Update site submodules $stamp"
+  } catch { $failed += 'umbrella'; Write-Log "  ERROR: $($_.Exception.Message)" }
+}
+
 Write-Log ("=== done; failed: " + ($(if ($failed) { $failed -join ', ' } else { 'none' })))
 if ($failed) { exit 1 }
