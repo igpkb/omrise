@@ -40,6 +40,8 @@ function Publish-Branch($dir, $branch, $message) {
   if (-not $changes) { Write-Log "  $branch : no changes"; return }
   if ($DryRun) { Write-Log "  $branch : DRY RUN, would commit $(@($changes).Count) changes"; return }
   Invoke-Git $dir commit -q -m $message | Out-Null
+  # GitHub itself commits to the branch when the custom domain is changed in Settings > Pages.
+  Invoke-Git $dir pull -q --rebase origin $branch | Out-Null
   Invoke-Git $dir push -q origin $branch | Out-Null
   Write-Log "  $branch : pushed $(@($changes).Count) changes"
 }
